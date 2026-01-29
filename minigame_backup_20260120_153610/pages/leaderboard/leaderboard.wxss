@@ -1,0 +1,21 @@
+/* pages/leaderboard/leaderboard.wxss */
+.container {
+  padding: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  padding: 20rpx;
+  border-bottom: 1rpx solid #eee;
+  font-size: 28rpx;
+}

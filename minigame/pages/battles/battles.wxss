@@ -1,0 +1,139 @@
+/* pages/battles/battles.wxss */
+.page-container {
+  padding: 40rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.battles-header {
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 900;
+  display: block;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  opacity: 0.7;
+}
+
+.create-section {
+  display: flex;
+  padding: 10rpx;
+  margin-bottom: 40rpx;
+  border-radius: 60rpx;
+}
+
+.battle-input {
+  flex: 1;
+  height: 80rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.create-btn {
+  width: 200rpx !important;
+  height: 70rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5rpx;
+}
+
+.battles-list {
+  flex: 1;
+  overflow: hidden;
+}
+
+.battle-card {
+  padding: 30rpx;
+  margin-bottom: 25rpx;
+  border-radius: 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.battle-card.win { border-left: 8rpx solid #32CD32; }
+.battle-card.lose { border-left: 8rpx solid #FF6B6B; }
+.battle-card.pending { border-left: 8rpx solid #FFD700; }
+
+.battle-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.players {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.player-box {
+  flex: 1;
+  text-align: center;
+}
+
+.p-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.p-score {
+  font-size: 36rpx;
+  font-weight: 900;
+  color: #fff;
+}
+
+.vs {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  padding: 0 20rpx;
+}
+
+.battle-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+  padding-top: 20rpx;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 15rpx;
+  border-radius: 8rpx;
+  font-weight: bold;
+}
+
+.status-tag.win { background: rgba(50, 205, 50, 0.2); color: #32CD32; }
+.status-tag.lose { background: rgba(255, 107, 107, 0.2); color: #FF6B6B; }
+.status-tag.pending { background: rgba(255, 215, 0, 0.2); color: #FFD700; }
+
+.battle-time {
+  font-size: 20rpx;
+  opacity: 0.4;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100rpx;
+}
+
+.empty-icon { font-size: 100rpx; margin-bottom: 30rpx; opacity: 0.3; }
+.empty-text { font-size: 32rpx; font-weight: bold; opacity: 0.5; }
+.empty-tip { font-size: 24rpx; opacity: 0.3; margin-top: 10rpx; }

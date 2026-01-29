@@ -1,0 +1,218 @@
+<!-- pages/play/play.wxml - 炫酷游戏页面 -->
+<view class="container theme-{{currentTheme}}">
+  <view class="page-container theme-{{currentTheme}}">
+    <!-- 背景装饰 -->
+    <view class="bg-effects">
+      <view class="glow-orb orb-1"></view>
+      <view class="glow-orb orb-2"></view>
+    </view>
+
+    <!-- 游戏头部 -->
+    <view class="game-header">
+      <view class="level-display">
+        <text class="level-label">关卡 {{currentLevel}}</text>
+        <text class="level-name">{{levelConfig[currentLevel].name || '新手村'}}</text>
+      </view>
+      <view class="score-display">
+        <text class="score-label">分数</text>
+        <text class="score-value">{{score}}</text>
+      </view>
+      <view class="time-display">
+        <text class="time-label">时间</text>
+        <text class="time-value">{{formattedTime}}</text>
+      </view>
+    </view>
+
+    <!-- 游戏状态栏 -->
+    <view wx:if="{{gameRunning}}" class="game-stats">
+      <view class="stat-item diamond">
+        <text class="stat-icon">💎</text>
+        <text class="stat-value">{{diamonds}}</text>
+      </view>
+      <view class="stat-item combo {{combo >= 5 ? 'hot' : ''}}">
+        <text class="stat-icon">🔥</text>
+        <text class="stat-value">{{combo}}</text>
+        <text wx:if="{{combo >= 10}}" class="combo-bonus">+50!</text>
+      </view>
+      <view class="stat-item coins">
+        <text class="stat-icon">🪙</text>
+        <text class="stat-value">{{coinsCollected}}</text>
+      </view>
+      <!-- 道具状态 -->
+      <view wx:if="{{activePowerups.magnet.active}}" class="powerup-indicator magnet">
+        <text class="powerup-icon">🧲</text>
+      </view>
+      <view wx:if="{{activePowerups.shield.active}}" class="powerup-indicator shield">
+        <text class="powerup-icon">🛡️</text>
+      </view>
+    </view>
+
+    <!-- 设置面板 -->
+    <view wx:if="{{!gameRunning}}" class="settings-panel">
+      <view class="panel-header">
+        <text class="panel-title">⚙️ 游戏设置</text>
+      </view>
+      
+      <view class="setting-group">
+        <text class="setting-title">🎯 游戏难度</text>
+        <view class="difficulty-options">
+          <view 
+            wx:for="{{difficultyOptions}}" 
+            wx:key="value"
+            class="difficulty-btn {{selectedDifficulty === item.value ? 'active' : ''}}"
+            bindtap="selectDifficulty"
+            data-difficulty="{{item.value}}">
+            <text class="btn-emoji">{{item.value === 'easy' ? '🌱' : item.value === 'normal' ? '⭐' : item.value === 'hard' ? '🔥' : '💀'}}</text>
+            <text class="btn-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="setting-group">
+        <text class="setting-title">💫 掉落模式</text>
+        <view class="drop-mode-options">
+          <view
+            wx:for="{{dropModeOptions}}"
+            wx:key="value"
+            class="drop-mode-btn {{selectedDropMode === item.value ? 'active' : ''}}"
+            bindtap="selectDropMode"
+            data-mode="{{item.value}}">
+            <text class="btn-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="setting-group">
+        <text class="setting-title">🎨 背景主题</text>
+        <view class="theme-options">
+          <view
+            wx:for="{{themeOptions}}"
+            wx:key="value"
+            class="theme-btn {{selectedTheme === item.value ? 'active' : ''}}"
+            bindtap="selectTheme"
+            data-theme="{{item.value}}">
+            <view class="theme-preview {{item.value}}"></view>
+            <text class="btn-label">{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 游戏区域 -->
+    <view class="game-area" wx:if="{{gameRunning}}">
+      <canvas
+        canvas-id="gameCanvas"
+        id="gameCanvas"
+        class="game-canvas"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="moveBasket"
+        bindtouchend="onTouchEnd"
+        disable-scroll="true">
+      </canvas>
+
+      <!-- 暂停覆盖层 -->
+      <view wx:if="{{gameRunning && isPaused}}" class="pause-overlay">
+        <view class="pause-content">
+          <text class="pause-icon">⏸️</text>
+          <text class="pause-text">游戏暂停</text>
+          <view class="pause-stats">
+            <view class="pause-stat">
+              <text class="stat-label">当前分数</text>
+              <text class="stat-value gold">{{score}}</text>
+            </view>
+            <view class="pause-stat">
+              <text class="stat-label">最高连击</text>
+              <text class="stat-value fire">{{maxCombo}}</text>
+            </view>
+          </view>
+          <view class="pause-controls">
+            <button class="pause-btn resume-btn" bindtap="resumeGame">
+              <view class="btn-content">
+                <text class="btn-icon">▶️</text>
+                <text class="btn-text">继续游戏</text>
+              </view>
+            </button>
+            <button class="pause-btn stop-btn" bindtap="stopGame">
+              <view class="btn-content">
+                <text class="btn-icon">⏹️</text>
+                <text class="btn-text">结束游戏</text>
+              </view>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 游戏控制 -->
+    <view class="game-controls">
+      <view wx:if="{{!gameRunning}}" class="start-controls">
+        <view class="control-buttons">
+          <button class="rules-btn" bindtap="showGameRules">
+            <text class="rules-icon">📖</text>
+            <text class="rules-text">规则</text>
+          </button>
+          <button class="start-btn" bindtap="startGame">
+            <text class="start-icon">🎮</text>
+            <text class="start-text">开始游戏</text>
+          </button>
+        </view>
+      </view>
+
+      <view wx:if="{{gameRunning}}" class="running-controls">
+        <button class="control-btn pause-btn" bindtap="pauseGame">
+          <text class="control-icon">{{isPaused ? '▶️' : '⏸️'}}</text>
+          <text class="control-text">{{isPaused ? '继续' : '暂停'}}</text>
+        </button>
+        <button class="control-btn stop-btn" bindtap="stopGame">
+          <text class="control-icon">⏹️</text>
+          <text class="control-text">结束</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 游戏提示 -->
+    <view wx:if="{{!gameRunning && !showSettings}}" class="game-tip">
+      <text class="tip-icon">👆</text>
+      <text class="tip-text">滑动屏幕移动篮子，接住金币获得分数！避开炸弹💣，收集道具🧲🛡️</text>
+    </view>
+
+    <!-- 游戏规则弹窗 -->
+    <view wx:if="{{showRules}}" class="modal-overlay" bindtap="hideGameRules">
+      <view class="modal-content" catchtap="">
+        <view class="modal-header">
+          <text class="modal-title">📖 游戏规则</text>
+          <button class="close-btn" bindtap="hideGameRules">✕</button>
+        </view>
+        <view class="modal-body">
+          <view class="rule-item">
+            <text class="rule-icon">🎮</text>
+            <text class="rule-text">移动篮子接住从天而降的金币</text>
+          </view>
+          <view class="rule-item">
+            <text class="rule-icon">🪙</text>
+            <text class="rule-text">普通金币10分，金币50分，钻石💎100分</text>
+          </view>
+          <view class="rule-item">
+            <text class="rule-icon">💣</text>
+            <text class="rule-text">避开炸弹！碰到会扣20分</text>
+          </view>
+          <view class="rule-item">
+            <text class="rule-icon">🧲</text>
+            <text class="rule-text">磁铁道具：5秒内自动吸引金币</text>
+          </view>
+          <view class="rule-item">
+            <text class="rule-icon">🛡️</text>
+            <text class="rule-text">护盾道具：3秒内免疫炸弹</text>
+          </view>
+          <view class="rule-item">
+            <text class="rule-icon">🔥</text>
+            <text class="rule-text">连续接金币获得连击奖励，10连击+50分！</text>
+          </view>
+        </view>
+        <view class="modal-footer">
+          <button class="modal-btn" bindtap="hideGameRules">我知道了</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

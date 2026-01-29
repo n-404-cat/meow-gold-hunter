@@ -1,0 +1,15 @@
+<!-- pages/game/game.wxml -->
+<view class="game-container">
+  <view class="score">分数: {{score}}</view>
+  
+  <canvas 
+    canvas-id="gameCanvas" 
+    class="game-canvas"
+    bindtouchmove="moveBasket">
+  </canvas>
+  
+  <view class="controls">
+    <button wx:if="{{!gameRunning}}" class="btn" bindtap="startGame">开始游戏</button>
+    <button wx:if="{{gameRunning}}" class="btn" bindtap="stopGame">结束游戏</button>
+  </view>
+</view>

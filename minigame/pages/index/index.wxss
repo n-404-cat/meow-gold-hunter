@@ -1,0 +1,819 @@
+/* pages/index/index.wxss - 炫酷首页样式 */
+
+/* ==================== 容器样式 ==================== */
+.container {
+  min-height: 100vh;
+  /*background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);*/
+  /*padding: 30rpx;*/
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== 粒子背景 ==================== */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.particle-1 {
+  width: 8rpx;
+  height: 8rpx;
+  background: #FFD700;
+  top: 10%;
+  left: 20%;
+  animation: floatParticle 8s ease-in-out infinite;
+}
+
+.particle-2 {
+  width: 12rpx;
+  height: 12rpx;
+  background: #FF6B6B;
+  top: 30%;
+  right: 15%;
+  animation: floatParticle 10s ease-in-out infinite reverse;
+}
+
+.particle-3 {
+  width: 6rpx;
+  height: 6rpx;
+  background: #00BFFF;
+  top: 60%;
+  left: 10%;
+  animation: floatParticle 7s ease-in-out infinite;
+}
+
+.particle-4 {
+  width: 10rpx;
+  height: 10rpx;
+  background: #9370DB;
+  top: 80%;
+  right: 25%;
+  animation: floatParticle 9s ease-in-out infinite reverse;
+}
+
+.particle-5 {
+  width: 14rpx;
+  height: 14rpx;
+  background: #32CD32;
+  top: 45%;
+  left: 80%;
+  animation: floatParticle 11s ease-in-out infinite;
+}
+
+.particle-6 {
+  width: 8rpx;
+  height: 8rpx;
+  background: #FF69B4;
+  top: 70%;
+  left: 50%;
+  animation: floatParticle 6s ease-in-out infinite reverse;
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(30rpx, -50rpx) scale(1.2);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-20rpx, -100rpx) scale(0.8);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(40rpx, -50rpx) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* ==================== 淡入动画 ==================== */
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 登录页面样式 ==================== */
+.login-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo区域 */
+.hero-section {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.logo-wrapper {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  margin: 0 auto 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-glow {
+  position: absolute;
+  width: 180rpx;
+  height: 180rpx;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.4), transparent);
+  border-radius: 50%;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.8;
+  }
+}
+
+.logo-emoji {
+  font-size: 140rpx;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 20rpx rgba(255, 215, 0, 0.8));
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15rpx); }
+}
+
+.logo-ring {
+  position: absolute;
+  width: 200rpx;
+  height: 200rpx;
+  border: 4rpx solid rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  animation: rotateSlow 10s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.app-title {
+  font-size: 60rpx;
+  font-weight: 900;
+  color: #fff;
+  display: block;
+  margin-bottom: 15rpx;
+  letter-spacing: 4rpx;
+}
+
+.text-glow {
+  text-shadow: 0 0 20rpx rgba(255, 215, 0, 0.5),
+               0 0 40rpx rgba(255, 215, 0, 0.3);
+}
+
+.app-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-bottom: 50rpx;
+}
+
+/* 特色展示 */
+.features-row {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.feature-icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.feature-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 登录按钮 */
+.login-actions {
+  width: 100%;
+  text-align: center;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF6B6B 100%);
+  color: #1a1a2e;
+  border: none;
+  border-radius: 60rpx;
+  padding: 35rpx 80rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25rpx;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10rpx 40rpx rgba(255, 215, 0, 0.4),
+              0 0 60rpx rgba(255, 107, 107, 0.2);
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shimmerMove 2s infinite;
+}
+
+@keyframes shimmerMove {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.login-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 5rpx 20rpx rgba(255, 215, 0, 0.3);
+}
+
+.btn-icon {
+  font-size: 40rpx;
+  margin-right: 15rpx;
+}
+
+.btn-text {
+  font-size: 34rpx;
+}
+
+.login-tip {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+}
+
+/* ==================== 主页样式 ==================== */
+.home-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* 用户卡片 */
+.user-card-wrapper {
+  margin-bottom: 30rpx;
+}
+
+.user-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  padding: 35rpx;
+}
+
+.card-decoration {
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 300rpx;
+  height: 300rpx;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.15), transparent);
+  border-radius: 50%;
+}
+
+/* 用户资料 */
+.user-profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.settings-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 32rpx;
+}
+
+.settings-btn:active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+  transition: all 0.3s ease;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 10rpx 20rpx;
+}
+
+.settings-trigger {
+  width: 70rpx;
+  height: 70rpx;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 36rpx;
+  backdrop-filter: blur(10rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-container {
+  position: relative;
+  margin-right: 25rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 215, 0, 0.6);
+}
+
+.avatar-ring {
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  width: 116rpx;
+  height: 116rpx;
+  border: 3rpx solid transparent;
+  border-top-color: #FFD700;
+  border-right-color: #FF6B6B;
+  border-radius: 50%;
+  animation: rotateSlow 3s linear infinite;
+}
+
+.level-badge {
+  position: absolute;
+  bottom: -8rpx;
+  right: -8rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: bold;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #fff;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.uid-row {
+  margin-bottom: 15rpx;
+}
+
+.uid {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  letter-spacing: 1rpx;
+  font-family: monospace;
+}
+
+.nickname {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 15rpx;
+}
+
+.vip-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #333;
+  font-size: 18rpx;
+  font-weight: bold;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.welcome-msg {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.edit-tip {
+  font-size: 22rpx;
+  color: #FFD700;
+  display: block;
+}
+
+/* 统计数据行 */
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20rpx;
+  padding: 25rpx 15rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-icon-wrapper {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10rpx;
+}
+
+.stat-icon-wrapper.gold {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 165, 0, 0.2));
+}
+
+.stat-icon-wrapper.coins {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.2));
+}
+
+.stat-icon-wrapper.diamond {
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.3), rgba(30, 144, 255, 0.2));
+}
+
+.stat-icon {
+  font-size: 32rpx;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #fff;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==================== 游戏入口 ==================== */
+.game-entrance {
+  margin: 40rpx 0;
+  text-align: center;
+}
+
+.play-btn {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0 auto 20rpx;
+  background: none;
+  border: none;
+  border-radius: 60rpx;
+  overflow: hidden;
+}
+
+.play-btn-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #FFD700 0%, #FF6B6B 50%, #FF69B4 100%);
+  border-radius: 60rpx;
+}
+
+.play-btn-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.play-btn-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 60%);
+  animation: rotateGlow 4s linear infinite;
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pulse {
+  animation: pulseScale 2s ease-in-out infinite;
+}
+
+@keyframes pulseScale {
+  0%, 100% {
+    box-shadow: 0 10rpx 40rpx rgba(255, 107, 107, 0.4);
+  }
+  50% {
+    box-shadow: 0 15rpx 60rpx rgba(255, 107, 107, 0.6),
+                0 0 80rpx rgba(255, 215, 0, 0.3);
+  }
+}
+
+.play-btn:active {
+  transform: scale(0.96);
+}
+
+.play-icon {
+  font-size: 60rpx;
+  margin-right: 20rpx;
+  filter: drop-shadow(0 0 10rpx rgba(0, 0, 0, 0.3));
+}
+
+.play-text {
+  font-size: 42rpx;
+  font-weight: 900;
+  color: #1a1a2e;
+  text-shadow: 0 2rpx 4rpx rgba(255, 255, 255, 0.3);
+}
+
+.play-hint {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+}
+
+/* ==================== 功能入口网格 ==================== */
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  border-radius: 24rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.action-card:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.action-card.checked-in {
+  opacity: 0.8;
+  border-color: rgba(50, 205, 50, 0.4);
+}
+
+.action-card.checked-in .action-icon-wrapper.daily {
+  background: linear-gradient(135deg, #07c160, #009944);
+  box-shadow: 0 0 15rpx rgba(7, 193, 96, 0.4);
+}
+
+.action-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15rpx;
+}
+
+.action-icon-wrapper.friends {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.action-icon-wrapper.battle {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.action-icon-wrapper.shop {
+  background: linear-gradient(135deg, #32CD32, #228B22);
+}
+
+.action-icon-wrapper.daily {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.action-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.action-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+}
+
+/* ==================== 快捷入口 ==================== */
+.quick-access {
+  margin-bottom: 25rpx;
+}
+
+.quick-item {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  padding: 25rpx 30rpx;
+  margin-bottom: 15rpx;
+}
+
+.quick-item:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.quick-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.quick-text {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.quick-badge {
+  background: #FF6B6B;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: bold;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 15rpx;
+}
+
+.quick-arrow {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==================== 每日提示 ==================== */
+.daily-tip-card {
+  display: flex;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.1));
+  border: 1rpx solid rgba(102, 126, 234, 0.3);
+  border-radius: 20rpx;
+  padding: 25rpx;
+}
+
+.tip-icon-wrapper {
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(255, 215, 0, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.tip-icon {
+  font-size: 32rpx;
+}
+
+.tip-content {
+  flex: 1;
+}
+
+.tip-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #FFD700;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  line-height: 1.5;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 750rpx) {
+  .container {
+    padding: 20rpx;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-row {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+
+  .feature-item {
+    width: 100%;
+  }
+}

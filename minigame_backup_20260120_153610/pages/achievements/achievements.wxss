@@ -1,0 +1,51 @@
+/* pages/achievements/achievements.wxss */
+.container {
+  padding: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid #ddd;
+}
+
+.unlocked {
+  background-color: #e6f7e6;
+  border-color: #07c160;
+}
+
+.locked {
+  background-color: #f7f7f7;
+  border-color: #ddd;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.desc {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.status {
+  font-size: 26rpx;
+  display: block;
+}

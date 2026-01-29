@@ -1,0 +1,139 @@
+<!-- pages/achievements/achievements.wxml - 炫酷成就页面 -->
+<view class="container theme-{{currentTheme}}">
+  <view class="page-container theme-{{currentTheme}}">
+    <!-- 动态背景 -->
+    <view class="bg-stars">
+      <view class="star star-1"></view>
+      <view class="star star-2"></view>
+      <view class="star star-3"></view>
+      <view class="star star-4"></view>
+      <view class="star star-5"></view>
+    </view>
+
+    <!-- 头部 -->
+    <view class="header fade-in">
+      <view class="header-main">
+        <text class="title">🏆 成就殿堂</text>
+        <text class="subtitle">收集成就，证明你的实力！</text>
+      </view>
+      
+      <!-- 进度统计 -->
+      <view class="progress-card">
+        <view class="progress-ring">
+          <view class="ring-inner">
+            <text class="progress-num">{{unlockedCount}}</text>
+            <text class="progress-total">/{{totalCount}}</text>
+          </view>
+        </view>
+        <view class="progress-info">
+          <text class="progress-label">成就进度</text>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+          </view>
+          <text class="progress-percent">{{progressPercent}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 成就统计卡片 -->
+    <view class="stats-grid fade-in" style="animation-delay: 0.1s">
+      <view class="stat-card gold">
+        <text class="stat-icon">🪙</text>
+        <text class="stat-value">{{totalCoins}}</text>
+        <text class="stat-label">累计获得金币</text>
+      </view>
+      <view class="stat-card diamond">
+        <text class="stat-icon">💎</text>
+        <text class="stat-value">{{totalDiamonds}}</text>
+        <text class="stat-label">收集钻石</text>
+      </view>
+      <view class="stat-card fire">
+        <text class="stat-icon">🔥</text>
+        <text class="stat-value">{{maxCombo}}</text>
+        <text class="stat-label">最高连击</text>
+      </view>
+    </view>
+
+    <!-- 成就列表 -->
+    <view class="achievements-section fade-in" style="animation-delay: 0.2s">
+      <view class="section-header">
+        <text class="section-title">🎖️ 成就列表</text>
+        <view class="filter-tabs">
+          <view class="filter-tab {{filter === 'all' ? 'active' : ''}}" bindtap="setFilter" data-filter="all">全部</view>
+          <view class="filter-tab {{filter === 'unlocked' ? 'active' : ''}}" bindtap="setFilter" data-filter="unlocked">已解锁</view>
+          <view class="filter-tab {{filter === 'locked' ? 'active' : ''}}" bindtap="setFilter" data-filter="locked">未解锁</view>
+        </view>
+      </view>
+
+      <scroll-view scroll-y class="achievements-scroll">
+        <view 
+          wx:for="{{filteredAchievements}}" 
+          wx:key="id" 
+          class="achievement-card {{item.unlocked_at ? 'unlocked' : 'locked'}}"
+          style="animation-delay: {{index * 0.05}}s"
+          bindtap="viewAchievement"
+          data-id="{{item.id}}"
+        >
+          <!-- 解锁状态装饰 -->
+          <view wx:if="{{item.unlocked_at}}" class="unlock-glow"></view>
+          
+          <!-- 成就图标 -->
+          <view class="achievement-icon-wrapper {{item.unlocked_at ? 'icon-unlocked' : 'icon-locked'}}">
+            <text class="achievement-icon">{{item.icon || (item.unlocked_at ? '✅' : '🔒')}}</text>
+            <view wx:if="{{item.unlocked_at}}" class="icon-ring"></view>
+          </view>
+          
+          <!-- 成就信息 -->
+          <view class="achievement-content">
+            <view class="achievement-header">
+              <text class="achievement-name">{{item.name}}</text>
+              <view wx:if="{{item.rarity}}" class="rarity-badge {{item.rarity}}">
+                {{item.rarity === 'legendary' ? '传说' : item.rarity === 'epic' ? '史诗' : item.rarity === 'rare' ? '稀有' : '普通'}}
+              </view>
+            </view>
+            <text class="achievement-desc">{{item.description}}</text>
+            
+            <!-- 进度条 (未解锁时显示) -->
+            <view wx:if="{{!item.unlocked_at && item.progress !== undefined}}" class="achievement-progress">
+              <view class="mini-progress-bar">
+                <view class="mini-progress-fill" style="width: {{item.progress}}%"></view>
+              </view>
+              <text class="progress-text">{{item.current || 0}}/{{item.target || 100}}</text>
+            </view>
+            
+            <!-- 奖励信息 -->
+            <view wx:if="{{item.reward_coins > 0}}" class="reward-row">
+              <view class="reward-badge">
+                <text class="reward-icon">🪙</text>
+                <text class="reward-value">+{{item.reward_coins}}</text>
+              </view>
+              <text wx:if="{{item.unlocked_at}}" class="claimed-tag">已领取</text>
+            </view>
+          </view>
+          
+          <!-- 解锁时间 -->
+          <view wx:if="{{item.unlocked_at}}" class="unlock-time">
+            <text class="time-icon">📅</text>
+            <text class="time-text">{{item.unlock_date}}</text>
+          </view>
+        </view>
+
+        <!-- 空数据 -->
+        <view wx:if="{{filteredAchievements.length === 0}}" class="empty-achievements">
+          <text class="empty-icon">{{filter === 'unlocked' ? '🎯' : '🔒'}}</text>
+          <text class="empty-text">{{filter === 'unlocked' ? '暂无已解锁成就' : '暂无未解锁成就'}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 空状态 (无成就数据) -->
+    <view wx:if="{{achievements.length === 0}}" class="empty-state fade-in">
+      <text class="empty-state-icon">🏆</text>
+      <text class="empty-state-title">成就系统</text>
+      <text class="empty-state-desc">开始游戏，解锁更多成就吧！</text>
+      <button class="play-btn" bindtap="goToPlay">
+        <text class="play-text">🎮 开始游戏</text>
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,171 @@
+/* pages/settings/settings.wxss */
+.page-container {
+  padding: 40rpx 30rpx;
+}
+
+.settings-header {
+  margin-bottom: 50rpx;
+  text-align: center;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #fff;
+  display: block;
+  margin-bottom: 10rpx;
+  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.settings-section {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 30rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  margin-bottom: 25rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* 主题网格 */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.theme-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  padding: 15rpx 0;
+  border-radius: 20rpx;
+}
+
+.theme-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+}
+
+.theme-preview {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-bottom: 15rpx;
+  position: relative;
+  border: 4rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.theme-item.active .theme-preview {
+  border-color: #fff;
+  transform: scale(1.1);
+}
+
+.theme-preview.blue { background: linear-gradient(135deg, #667eea, #764ba2); }
+.theme-preview.purple { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+.theme-preview.sunset { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+.theme-preview.ocean { background: linear-gradient(135deg, #5ee7df, #b490ca); }
+.theme-preview.dark { background: linear-gradient(135deg, #232526, #414345); }
+.theme-preview.fire { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+.check-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.5);
+}
+
+.theme-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 信息列表 */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.info-item, .setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.info-label, .setting-label {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.level-badge {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #333;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 退出登录 */
+.footer-actions {
+  margin-top: 60rpx;
+  text-align: center;
+}
+
+.logout-btn {
+  background: rgba(255, 107, 107, 0.2);
+  color: #FF6B6B;
+  border: 2rpx solid rgba(255, 107, 107, 0.3);
+  border-radius: 50rpx;
+  padding: 25rpx 0;
+  width: 100%;
+  font-size: 32rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.logout-btn:active {
+  background: rgba(255, 107, 107, 0.3);
+}
+
+.btn-icon {
+  margin-right: 15rpx;
+}
+
+.version {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.4);
+}

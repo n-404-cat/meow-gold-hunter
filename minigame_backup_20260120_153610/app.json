@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/play/play",
+    "pages/leaderboard/leaderboard",
+    "pages/achievements/achievements",
+    "pages/friends/friends",
+    "pages/battles/battles"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "接金币游戏",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/leaderboard/leaderboard",
+        "text": "排行榜"
+      },
+      {
+        "pagePath": "pages/achievements/achievements",
+        "text": "成就"
+      }
+    ]
+  },
+  "entryPagePath": "pages/index/index"
+}

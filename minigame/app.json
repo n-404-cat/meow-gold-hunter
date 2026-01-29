@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/play/play",
+    "pages/leaderboard/leaderboard",
+    "pages/achievements/achievements",
+    "pages/friends/friends",
+    "pages/battles/battles",
+    "pages/settings/settings",
+    "pages/shop/shop"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "接金币游戏",
+    "navigationBarTextStyle": "black"
+  },
+  "entryPagePath": "pages/index/index"
+}

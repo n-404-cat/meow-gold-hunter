@@ -1,0 +1,17 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view wx:if="{{!isLoggedIn}}">
+    <text>欢迎来到接金币游戏！</text>
+    <button class="btn" bindtap="login">微信登录</button>
+  </view>
+
+  <view wx:else>
+    <text>欢迎回来，{{userInfo.nickname}}！</text>
+    <view>最高分：{{score}}</view>
+    <view>金币：{{coins}}</view>
+    
+    <button class="btn" bindtap="startGame">开始游戏</button>
+    <button class="btn" bindtap="goToFriends">朋友</button>
+    <button class="btn" bindtap="goToBattles">对战</button>
+  </view>
+</view>

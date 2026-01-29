@@ -1,0 +1,17 @@
+<!-- pages/battles/battles.wxml -->
+<view class="container">
+  <text class="title">对战系统</text>
+  
+  <view class="create-battle">
+    <input placeholder="输入对手ID" value="{{opponentId}}" bindinput="inputOpponentId" />
+    <button class="btn" bindtap="createBattle">创建挑战</button>
+  </view>
+  
+  <view class="list">
+    <view wx:for="{{battles}}" wx:key="id" class="item">
+      <text>对手: {{item.challenger_nickname === item.opponent_nickname ? item.opponent_nickname : (item.challenger_id === app.globalData.userInfo.id ? item.opponent_nickname : item.challenger_nickname)}}</text>
+      <text>状态: {{item.status === 'pending' ? '等待中' : '已完成'}}</text>
+      <text wx:if="{{item.status === 'completed'}}">结果: {{item.winner_id === app.globalData.userInfo.id ? '胜利' : '失败'}}</text>
+    </view>
+  </view>
+</view>

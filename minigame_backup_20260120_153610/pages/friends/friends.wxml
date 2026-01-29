@@ -1,0 +1,15 @@
+<!-- pages/friends/friends.wxml -->
+<view class="container">
+  <text class="title">我的朋友</text>
+  
+  <view class="add-friend">
+    <input placeholder="输入朋友ID" value="{{friendId}}" bindinput="inputFriendId" />
+    <button class="btn" bindtap="addFriend">添加朋友</button>
+  </view>
+  
+  <view class="list">
+    <view wx:for="{{friends}}" wx:key="id" class="item">
+      <text>{{item.nickname}} - {{item.score}}分</text>
+    </view>
+  </view>
+</view>

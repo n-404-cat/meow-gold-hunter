@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: coin-game-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: coin_game
+      MYSQL_USER: coingame
+      MYSQL_PASSWORD: coingame123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - coin-game-network
+
+  app:
+    build: .
+    container_name: coin-game-app
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_USER: coingame
+      DB_PASSWORD: coingame123
+      DB_NAME: coin_game
+      DB_PORT: 3306
+      JWT_SECRET: your-super-secret-jwt-key
+      WECHAT_APPID: your_wechat_appid
+      WECHAT_SECRET: your_wechat_secret
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    networks:
+      - coin-game-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  mysql_data:
+
+networks:
+  coin-game-network:
+    driver: bridge

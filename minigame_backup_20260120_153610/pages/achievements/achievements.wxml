@@ -1,0 +1,12 @@
+<!-- pages/achievements/achievements.wxml -->
+<view class="container">
+  <text class="title">成就系统</text>
+  <view class="list">
+    <view wx:for="{{achievements}}" wx:key="id" class="item {{item.unlocked_at ? 'unlocked' : 'locked'}}">
+      <text class="name">{{item.name}}</text>
+      <text class="desc">{{item.description}}</text>
+      <text wx:if="{{item.unlocked_at}}" class="status">已解锁</text>
+      <text wx:else class="status">未解锁</text>
+    </view>
+  </view>
+</view>

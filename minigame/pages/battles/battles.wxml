@@ -1,0 +1,49 @@
+<!-- pages/battles/battles.wxml -->
+<view class="page-container theme-{{currentTheme}}">
+  <view class="battles-header fade-in">
+    <text class="title">对战记录</text>
+    <text class="subtitle">查看你的英勇战绩</text>
+  </view>
+
+  <view class="create-section card-glass fade-in" style="animation-delay: 0.1s">
+    <input 
+      class="battle-input" 
+      placeholder="输入对手的数字ID" 
+      placeholder-style="color: rgba(255,255,255,0.4)"
+      value="{{opponentId}}" 
+      bindinput="inputOpponentId" 
+    />
+    <button class="create-btn btn-gold" bindtap="createBattle">发起挑战</button>
+  </view>
+
+  <scroll-view scroll-y class="battles-list fade-in" style="animation-delay: 0.2s">
+    <view wx:for="{{battles}}" wx:key="id" class="battle-card card-glass {{item.winner_id === myId ? 'win' : (item.winner_id ? 'lose' : 'pending')}}">
+      <view class="battle-info">
+        <view class="players">
+          <view class="player-box">
+            <text class="p-name">{{item.challenger_nickname}}</text>
+            <text class="p-score">{{item.challenger_score || 0}}</text>
+          </view>
+          <text class="vs">VS</text>
+          <view class="player-box">
+            <text class="p-name">{{item.opponent_nickname}}</text>
+            <text class="p-score">{{item.opponent_score || 0}}</text>
+          </view>
+        </view>
+        <view class="battle-status">
+          <text wx:if="{{item.status === 'pending'}}" class="status-tag pending">进行中</text>
+          <text wx:else class="status-tag {{item.winner_id === myId ? 'win' : 'lose'}}">
+            {{item.winner_id === myId ? '胜利' : '战败'}}
+          </text>
+          <text class="battle-time">{{item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view wx:if="{{battles.length === 0}}" class="empty-state">
+      <text class="empty-icon">⚔️</text>
+      <text class="empty-text">还没有参加过对战</text>
+      <text class="empty-tip">在好友列表中点击“挑战”开始第一场对决吧！</text>
+    </view>
+  </scroll-view>
+</view>

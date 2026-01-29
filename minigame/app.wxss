@@ -1,0 +1,623 @@
+/* app.wxss - 接金币游戏全局样式 - 炫酷版 */
+
+/* ==================== 全局变量 ==================== */
+page {
+  --primary-color: #667eea;
+  --primary-dark: #764ba2;
+  --accent-color: #FF6B6B;
+  --accent-gradient: linear-gradient(45deg, #FF6B6B, #FF8E53);
+  --success-color: #07c160;
+  --warning-color: #FFD93D;
+  --danger-color: #f44336;
+  --gold-color: #FFD700;
+  --diamond-color: #00BFFF;
+  
+  /* 背景渐变 */
+  --bg-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-gradient-sunset: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+  --bg-gradient-ocean: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%);
+  --bg-gradient-fire: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #232526 0%, #414345 100%);
+  
+  /* 卡片玻璃效果 */
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8rpx 32rpx rgba(31, 38, 135, 0.37);
+  
+  /* 文字阴影 */
+  --text-shadow-glow: 0 0 20rpx rgba(255, 255, 255, 0.5);
+  --text-shadow-dark: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+  
+  background: #1a1a2e;
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, STHeiTi, sans-serif;
+  color: #fff;
+  line-height: 1.5;
+  overflow-x: hidden;
+  
+  --bg-current: var(--bg-gradient-primary);
+}
+
+/* ==================== 主题系统 ==================== */
+.theme-blue {
+  --primary-color: #667eea;
+  --primary-dark: #764ba2;
+  --bg-current: var(--bg-gradient-primary);
+}
+
+.theme-purple {
+  --primary-color: #9370DB;
+  --primary-dark: #4B0082;
+  --bg-current: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);
+}
+
+.theme-sunset {
+  --primary-color: #ff9a9e;
+  --primary-dark: #f5576c;
+  --bg-current: var(--bg-gradient-sunset);
+  color: #333; /* 浅色主题文字颜色 */
+}
+
+.theme-ocean {
+  --primary-color: #5ee7df;
+  --primary-dark: #b490ca;
+  --bg-current: var(--bg-gradient-ocean);
+}
+
+.theme-dark {
+  --primary-color: #414345;
+  --primary-dark: #232526;
+  --bg-current: var(--bg-gradient-dark);
+}
+
+.theme-fire {
+  --primary-color: #f093fb;
+  --primary-dark: #f5576c;
+  --bg-current: var(--bg-gradient-fire);
+}
+
+/* 统一背景容器 */
+.page-container {
+  min-height: 100vh;
+  background: var(--bg-current);
+  transition: all 0.5s ease;
+}
+
+/* ==================== 基础样式 ==================== */
+text {
+  display: inline-block;
+}
+
+view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button::after {
+  border: none;
+}
+
+/* ==================== 按钮样式 ==================== */
+.btn {
+  border: none;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-glow {
+  box-shadow: 0 0 20rpx rgba(102, 126, 234, 0.5),
+              0 0 40rpx rgba(102, 126, 234, 0.3);
+}
+
+.btn-glow:active {
+  box-shadow: 0 0 10rpx rgba(102, 126, 234, 0.3);
+}
+
+/* 霓虹按钮 */
+.btn-neon {
+  background: linear-gradient(45deg, #00f5ff, #ff00e6);
+  color: white;
+  font-weight: bold;
+  border-radius: 50rpx;
+  padding: 25rpx 50rpx;
+  text-shadow: 0 0 10rpx rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 20rpx rgba(0, 245, 255, 0.5),
+              0 0 40rpx rgba(255, 0, 230, 0.3),
+              inset 0 0 20rpx rgba(255, 255, 255, 0.1);
+}
+
+/* 金色按钮 */
+.btn-gold {
+  background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+  background-size: 200% 200%;
+  animation: goldShimmer 3s ease infinite;
+  color: #333;
+  font-weight: bold;
+  border-radius: 50rpx;
+  padding: 25rpx 50rpx;
+  box-shadow: 0 8rpx 30rpx rgba(255, 215, 0, 0.4);
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+  margin: 20rpx;
+  padding: 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+}
+
+.card-gradient {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 24rpx;
+}
+
+.card-glow {
+  box-shadow: 0 0 30rpx rgba(102, 126, 234, 0.3),
+              0 8rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== 渐变背景 ==================== */
+.gradient-bg {
+  background: var(--bg-gradient-primary);
+}
+
+.gradient-bg-sunset {
+  background: var(--bg-gradient-sunset);
+}
+
+.gradient-bg-ocean {
+  background: var(--bg-gradient-ocean);
+}
+
+.gradient-bg-fire {
+  background: var(--bg-gradient-fire);
+}
+
+.gradient-bg-dark {
+  background: var(--bg-gradient-dark);
+}
+
+/* 动态渐变背景 */
+.animated-gradient {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==================== 毛玻璃效果 ==================== */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== 阴影效果 ==================== */
+.shadow-sm {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.shadow-md {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+}
+
+.shadow-lg {
+  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.3);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 30rpx rgba(102, 126, 234, 0.5);
+}
+
+.shadow-gold {
+  box-shadow: 0 0 30rpx rgba(255, 215, 0, 0.5);
+}
+
+/* ==================== 炫酷动画效果 ==================== */
+
+/* 淡入 */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 弹跳 */
+.bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-15rpx);
+  }
+  60% {
+    transform: translateY(-8rpx);
+  }
+}
+
+/* 脉冲 */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* 闪烁发光 */
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10rpx rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30rpx rgba(255, 215, 0, 0.8),
+                0 0 60rpx rgba(255, 215, 0, 0.4);
+  }
+}
+
+/* 旋转 */
+.rotate {
+  animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 摇摆 */
+.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10rpx); }
+  75% { transform: translateX(10rpx); }
+}
+
+/* 心跳 */
+.heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.2); }
+  70% { transform: scale(1); }
+}
+
+/* 悬浮 */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10rpx);
+  }
+}
+
+/* 闪光效果 */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* 霓虹文字 */
+.text-neon {
+  color: #fff;
+  text-shadow: 0 0 10rpx #fff,
+               0 0 20rpx #fff,
+               0 0 30rpx #667eea,
+               0 0 40rpx #667eea,
+               0 0 50rpx #667eea;
+}
+
+/* 金色文字 */
+.text-gold {
+  background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 3s ease infinite;
+}
+
+/* 彩虹文字 */
+.text-rainbow {
+  background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* ==================== 加载动画 ==================== */
+.loading {
+  display: inline-block;
+  width: 50rpx;
+  height: 50rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 10rpx;
+}
+
+.loading-dots::before,
+.loading-dots::after {
+  content: '';
+  width: 16rpx;
+  height: 16rpx;
+  background: #fff;
+  border-radius: 50%;
+  animation: loadingDots 1.4s infinite ease-in-out;
+}
+
+.loading-dots::after {
+  animation-delay: 0.16s;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loadingDots {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* ==================== 粒子背景 ==================== */
+.particles-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 10rpx;
+  height: 10rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: particleFloat 15s infinite linear;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ==================== 进度条 ==================== */
+.progress-bar {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10rpx;
+  height: 16rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 10rpx;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ==================== 徽章样式 ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx 20rpx;
+  border-radius: 50rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.badge-gold {
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  color: #333;
+  box-shadow: 0 0 15rpx rgba(255, 215, 0, 0.5);
+}
+
+.badge-silver {
+  background: linear-gradient(45deg, #C0C0C0, #A8A8A8);
+  color: #333;
+}
+
+.badge-bronze {
+  background: linear-gradient(45deg, #CD7F32, #A0522D);
+  color: #fff;
+}
+
+.badge-diamond {
+  background: linear-gradient(45deg, #00BFFF, #1E90FF);
+  color: #fff;
+  box-shadow: 0 0 15rpx rgba(0, 191, 255, 0.5);
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 750rpx) {
+  .card {
+    margin: 15rpx;
+    padding: 20rpx;
+  }
+}
+
+/* ==================== 工具类 ==================== */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}

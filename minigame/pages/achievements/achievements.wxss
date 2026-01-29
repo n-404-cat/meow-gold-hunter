@@ -1,0 +1,675 @@
+/* pages/achievements/achievements.wxss - 炫酷成就页面样式 */
+
+/* ==================== 容器样式 ==================== */
+.container {
+  min-height: 100vh;
+  /*background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #2d1b4e 100%);*/
+  /*padding: 25rpx;*/
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== 动态背景星星 ==================== */
+.bg-stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkleStar 3s ease-in-out infinite;
+}
+
+.star-1 {
+  width: 4rpx;
+  height: 4rpx;
+  top: 10%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.star-2 {
+  width: 6rpx;
+  height: 6rpx;
+  top: 25%;
+  right: 15%;
+  animation-delay: 0.5s;
+}
+
+.star-3 {
+  width: 4rpx;
+  height: 4rpx;
+  top: 50%;
+  left: 30%;
+  animation-delay: 1s;
+}
+
+.star-4 {
+  width: 8rpx;
+  height: 8rpx;
+  top: 70%;
+  right: 25%;
+  animation-delay: 1.5s;
+}
+
+.star-5 {
+  width: 5rpx;
+  height: 5rpx;
+  top: 85%;
+  left: 60%;
+  animation-delay: 2s;
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ==================== 淡入动画 ==================== */
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 头部样式 ==================== */
+.header {
+  margin-bottom: 25rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 107, 107, 0.08));
+  border: 1rpx solid rgba(255, 215, 0, 0.2);
+  border-radius: 24rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.header-main {
+  margin-bottom: 25rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #fff;
+  display: block;
+  margin-bottom: 8rpx;
+  text-shadow: 0 0 20rpx rgba(255, 215, 0, 0.5);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+}
+
+/* 进度卡片 */
+.progress-card {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 20rpx;
+  padding: 20rpx;
+}
+
+.progress-ring {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: conic-gradient(
+    #FFD700 0deg,
+    #FF6B6B 120deg,
+    rgba(255, 255, 255, 0.1) 120deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 25rpx;
+  position: relative;
+}
+
+.ring-inner {
+  width: 80rpx;
+  height: 80rpx;
+  background: #1a1a2e;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-num {
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #FFD700;
+  line-height: 1;
+}
+
+.progress-total {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.progress-info {
+  flex: 1;
+}
+
+.progress-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FFD700, #FF6B6B);
+  border-radius: 6rpx;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-percent {
+  font-size: 22rpx;
+  color: #FFD700;
+  font-weight: bold;
+}
+
+/* ==================== 统计卡片网格 ==================== */
+.stats-grid {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 25rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 20rpx 15rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.95);
+}
+
+.stat-card.gold {
+  border-color: rgba(255, 215, 0, 0.3);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 165, 0, 0.05));
+}
+
+.stat-card.diamond {
+  border-color: rgba(0, 191, 255, 0.3);
+  background: linear-gradient(135deg, rgba(0, 191, 255, 0.1), rgba(30, 144, 255, 0.05));
+}
+
+.stat-card.fire {
+  border-color: rgba(255, 107, 107, 0.3);
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 142, 83, 0.05));
+}
+
+.stat-icon {
+  font-size: 36rpx;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 900;
+  color: #fff;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.stat-card.gold .stat-value {
+  color: #FFD700;
+}
+
+.stat-card.diamond .stat-value {
+  color: #00BFFF;
+}
+
+.stat-card.fire .stat-value {
+  color: #FF6B6B;
+}
+
+.stat-label {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+}
+
+/* ==================== 成就列表区域 ==================== */
+.achievements-section {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 24rpx;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+.section-header {
+  padding: 25rpx 30rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* 筛选标签 */
+.filter-tabs {
+  display: flex;
+  gap: 10rpx;
+}
+
+.filter-tab {
+  padding: 10rpx 20rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.filter-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.achievements-scroll {
+  max-height: 600rpx;
+  padding: 15rpx;
+}
+
+/* ==================== 成就卡片 ==================== */
+.achievement-card {
+  display: flex;
+  align-items: flex-start;
+  padding: 25rpx;
+  margin-bottom: 15rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 20rpx;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeInCard 0.4s ease-out forwards;
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.achievement-card:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.achievement-card:last-child {
+  margin-bottom: 0;
+}
+
+/* 已解锁状态 */
+.achievement-card.unlocked {
+  border-color: rgba(7, 193, 96, 0.3);
+  background: linear-gradient(135deg, rgba(7, 193, 96, 0.1), rgba(7, 193, 96, 0.02));
+}
+
+.achievement-card.unlocked::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #07c160, #32CD32);
+}
+
+.unlock-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150rpx;
+  height: 150rpx;
+  background: radial-gradient(circle, rgba(7, 193, 96, 0.15), transparent);
+  pointer-events: none;
+}
+
+/* 未解锁状态 */
+.achievement-card.locked {
+  opacity: 0.7;
+}
+
+/* 成就图标 */
+.achievement-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.achievement-icon-wrapper.icon-unlocked {
+  background: linear-gradient(135deg, rgba(7, 193, 96, 0.2), rgba(50, 205, 50, 0.1));
+  border: 2rpx solid rgba(7, 193, 96, 0.4);
+}
+
+.achievement-icon-wrapper.icon-locked {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2rpx solid rgba(255, 255, 255, 0.15);
+}
+
+.achievement-icon {
+  font-size: 40rpx;
+}
+
+.icon-ring {
+  position: absolute;
+  top: -5rpx;
+  left: -5rpx;
+  right: -5rpx;
+  bottom: -5rpx;
+  border: 2rpx solid transparent;
+  border-top-color: #07c160;
+  border-radius: 50%;
+  animation: rotateSlow 3s linear infinite;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 成就内容 */
+.achievement-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.achievement-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.achievement-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 10rpx;
+}
+
+.rarity-badge {
+  font-size: 18rpx;
+  font-weight: bold;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+}
+
+.rarity-badge.common {
+  background: rgba(168, 168, 168, 0.2);
+  color: #A8A8A8;
+}
+
+.rarity-badge.rare {
+  background: rgba(0, 191, 255, 0.2);
+  color: #00BFFF;
+}
+
+.rarity-badge.epic {
+  background: rgba(147, 112, 219, 0.2);
+  color: #9370DB;
+}
+
+.rarity-badge.legendary {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+  color: #FFD700;
+}
+
+.achievement-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+  display: block;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+/* 进度条 */
+.achievement-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.mini-progress-bar {
+  flex: 1;
+  height: 8rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-right: 15rpx;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 4rpx;
+}
+
+.progress-text {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}
+
+/* 奖励行 */
+.reward-row {
+  display: flex;
+  align-items: center;
+}
+
+.reward-badge {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+  border-radius: 15rpx;
+  padding: 6rpx 15rpx;
+}
+
+.reward-icon {
+  font-size: 22rpx;
+  margin-right: 6rpx;
+}
+
+.reward-value {
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.claimed-tag {
+  font-size: 20rpx;
+  color: #07c160;
+  margin-left: 15rpx;
+}
+
+/* 解锁时间 */
+.unlock-time {
+  position: absolute;
+  top: 15rpx;
+  right: 15rpx;
+  display: flex;
+  align-items: center;
+  font-size: 18rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.time-icon {
+  font-size: 16rpx;
+  margin-right: 5rpx;
+}
+
+.time-text {
+  font-size: 18rpx;
+}
+
+/* 空成就 */
+.empty-achievements {
+  text-align: center;
+  padding: 60rpx 30rpx;
+}
+
+.empty-icon {
+  font-size: 60rpx;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.empty-state-icon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 25rpx;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-15rpx); }
+  60% { transform: translateY(-8rpx); }
+}
+
+.empty-state-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.empty-state-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+.play-btn {
+  background: linear-gradient(135deg, #FFD700, #FF6B6B);
+  color: #1a1a2e;
+  border: none;
+  border-radius: 50rpx;
+  padding: 25rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 10rpx 30rpx rgba(255, 215, 0, 0.4);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.play-text {
+  font-size: 32rpx;
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 750rpx) {
+  .stats-grid {
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    min-width: calc(33% - 10rpx);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15rpx;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

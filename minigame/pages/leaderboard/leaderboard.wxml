@@ -1,0 +1,146 @@
+<!-- pages/leaderboard/leaderboard.wxml - 炫酷排行榜 -->
+<view class="container theme-{{currentTheme}}">
+  <view class="page-container theme-{{currentTheme}}">
+    <!-- 动态背景 -->
+    <view class="bg-decoration">
+      <view class="bg-circle circle-1"></view>
+      <view class="bg-circle circle-2"></view>
+      <view class="bg-circle circle-3"></view>
+    </view>
+
+    <!-- 头部 -->
+    <view class="header fade-in">
+      <view class="header-content">
+        <text class="title">🏆 荣誉殿堂</text>
+        <text class="subtitle">谁才是真正的金币王者？</text>
+      </view>
+      <view class="header-stats">
+        <view class="stat-box">
+          <text class="stat-num">{{leaderboard.length}}</text>
+          <text class="stat-text">位玩家</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 前三名特殊展示 -->
+    <view wx:if="{{leaderboard.length >= 3}}" class="top-three fade-in" style="animation-delay: 0.1s">
+      <!-- 第二名 -->
+      <view class="top-item silver" bindtap="viewProfile" data-id="{{leaderboard[1].id}}">
+        <view class="crown-wrapper">
+          <text class="crown">🥈</text>
+        </view>
+        <view class="avatar-box">
+          <image class="avatar" src="{{leaderboard[1].avatar_url || 'https://via.placeholder.com/80x80/C0C0C0/ffffff?text=2'}}" mode="aspectFill"></image>
+          <view class="rank-ring"></view>
+        </view>
+        <text class="name">{{leaderboard[1].nickname || '玩家'}}</text>
+        <view class="score-badge">
+          <text class="score-num">{{leaderboard[1].score}}</text>
+          <text class="score-unit">分</text>
+        </view>
+      </view>
+
+      <!-- 第一名 -->
+      <view class="top-item gold champion" bindtap="viewProfile" data-id="{{leaderboard[0].id}}">
+        <view class="champion-glow"></view>
+        <view class="crown-wrapper">
+          <text class="crown animate-bounce">👑</text>
+        </view>
+        <view class="avatar-box">
+          <image class="avatar" src="{{leaderboard[0].avatar_url || 'https://via.placeholder.com/100x100/FFD700/ffffff?text=1'}}" mode="aspectFill"></image>
+          <view class="rank-ring"></view>
+          <view class="champion-ring"></view>
+        </view>
+        <text class="name">{{leaderboard[0].nickname || '冠军'}}</text>
+        <view class="score-badge">
+          <text class="score-num">{{leaderboard[0].score}}</text>
+          <text class="score-unit">分</text>
+        </view>
+      </view>
+
+      <!-- 第三名 -->
+      <view class="top-item bronze" bindtap="viewProfile" data-id="{{leaderboard[2].id}}">
+        <view class="crown-wrapper">
+          <text class="crown">🥉</text>
+        </view>
+        <view class="avatar-box">
+          <image class="avatar" src="{{leaderboard[2].avatar_url || 'https://via.placeholder.com/80x80/CD7F32/ffffff?text=3'}}" mode="aspectFill"></image>
+          <view class="rank-ring"></view>
+        </view>
+        <text class="name">{{leaderboard[2].nickname || '玩家'}}</text>
+        <view class="score-badge">
+          <text class="score-num">{{leaderboard[2].score}}</text>
+          <text class="score-unit">分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 排行榜列表 -->
+    <view class="leaderboard-list fade-in" style="animation-delay: 0.2s">
+      <view class="list-header">
+        <text class="list-title">🏅 全部排名</text>
+      </view>
+      
+      <scroll-view scroll-y class="rank-scroll">
+        <view 
+          wx:for="{{leaderboard}}" 
+          wx:key="id" 
+          wx:if="{{index >= 3}}"
+          class="rank-item"
+          style="animation-delay: {{(index - 3) * 0.05}}s"
+          bindtap="viewProfile"
+          data-id="{{item.id}}"
+        >
+          <view class="rank-number">
+            <text class="number">{{index + 1}}</text>
+          </view>
+          
+          <view class="player-info">
+            <image class="player-avatar" src="{{item.avatar_url || 'https://via.placeholder.com/50x50/667eea/ffffff?text=U'}}" mode="aspectFill"></image>
+            <view class="player-details">
+              <text class="player-name">{{item.nickname || '未设置昵称'}}</text>
+              <view class="player-badges">
+                <view wx:if="{{item.isVip}}" class="vip-tag">VIP</view>
+                <view wx:if="{{item.streak > 0}}" class="streak-tag">🔥{{item.streak}}</view>
+              </view>
+            </view>
+          </view>
+          
+          <view class="player-score">
+            <text class="score-value">{{item.score}}</text>
+            <text class="score-label">分</text>
+          </view>
+        </view>
+
+        <!-- 空数据占位 -->
+        <view wx:if="{{leaderboard.length <= 3}}" class="empty-list">
+          <text class="empty-text">暂无更多玩家</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 我的排名 -->
+    <view wx:if="{{myRank}}" class="my-rank-card fade-in" style="animation-delay: 0.3s">
+      <view class="my-rank-content">
+        <view class="my-rank-label">
+          <text class="my-rank-icon">📊</text>
+          <text class="my-rank-text">我的排名</text>
+        </view>
+        <view class="my-rank-info">
+          <text class="my-rank-number">#{{myRank}}</text>
+          <text class="my-score">{{myScore}}分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{leaderboard.length === 0}}" class="empty-state fade-in">
+      <text class="empty-icon">🏆</text>
+      <text class="empty-title">暂无排行数据</text>
+      <text class="empty-desc">成为第一个上榜的玩家吧！</text>
+      <button class="play-btn" bindtap="goToPlay">
+        <text class="play-text">开始游戏</text>
+      </button>
+    </view>
+  </view>
+</view>

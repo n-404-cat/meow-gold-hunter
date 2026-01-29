@@ -1,0 +1,190 @@
+<!-- pages/index/index.wxml -->
+<view class="container theme-{{currentTheme}}">
+  <view class="page-container theme-{{currentTheme}}">
+    <!-- 动态背景粒子 -->
+    <view class="particles-container">
+      <view class="particle particle-1"></view>
+      <view class="particle particle-2"></view>
+      <view class="particle particle-3"></view>
+      <view class="particle particle-4"></view>
+      <view class="particle particle-5"></view>
+      <view class="particle particle-6"></view>
+    </view>
+
+    <!-- 未登录状态 - 精美登录页 -->
+    <view wx:if="{{!isLoggedIn}}" class="login-section fade-in">
+      <!-- Logo区域 -->
+      <view class="hero-section">
+        <view class="logo-wrapper">
+          <view class="logo-glow"></view>
+          <text class="logo-emoji float">🪙</text>
+          <view class="logo-ring"></view>
+        </view>
+        <text class="app-title text-glow">接金币游戏</text>
+        <text class="app-subtitle">挑战你的极限 · 成为最强玩家</text>
+        
+        <!-- 特色展示 -->
+        <view class="features-row">
+          <view class="feature-item">
+            <text class="feature-icon">🎮</text>
+            <text class="feature-text">趣味玩法</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">🏆</text>
+            <text class="feature-text">全球排名</text>
+          </view>
+          <view class="feature-item">
+            <text class="feature-icon">💎</text>
+            <text class="feature-text">丰富奖励</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 登录按钮 -->
+      <view class="login-actions">
+        <button class="login-btn shimmer" bindtap="login">
+          <text class="btn-icon">🚀</text>
+          <text class="btn-text">微信一键登录</text>
+        </button>
+        <text class="login-tip">登录后开启你的金币之旅</text>
+      </view>
+    </view>
+
+    <!-- 已登录状态 - 炫酷主页 -->
+    <view wx:else class="home-section">
+
+      <!-- 顶部用户卡片 -->
+      <view class="user-card-wrapper fade-in">
+        <view class="user-card glass-card">
+          <view class="card-decoration"></view>
+          
+          <view class="user-profile">
+            <view class="avatar-container" bindtap="updateProfile">
+              <image class="avatar" src="{{userInfo.avatar_url || 'https://via.placeholder.com/100x100/667eea/ffffff?text=用户'}}" mode="aspectFill"></image>
+              <view class="avatar-ring"></view>
+              <view class="level-badge">Lv.{{userInfo.level || 1}}</view>
+            </view>
+            
+            <view class="user-info">
+              <view class="name-row">
+                <text class="nickname">{{userInfo.nickname || '未设置昵称'}}</text>
+                <view class="vip-badge" wx:if="{{userInfo.isVip}}">VIP</view>
+              </view>
+              <view class="uid-row">
+                <text class="uid">ID: {{userInfo.userCode || '------'}}</text>
+              </view>
+              <text class="welcome-msg">欢迎回来，冠军！</text>
+            </view>
+
+            <!-- 顶部状态栏 -->
+            <view class="top-nav fade-in">
+              <view class="settings-trigger" bindtap="goToSettings">
+                <text class="settings-icon">⚙️</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="stats-row">
+            <view class="stat-card">
+              <view class="stat-icon-wrapper gold">
+                <text class="stat-icon">🏆</text>
+              </view>
+              <text class="stat-value">{{score}}</text>
+              <text class="stat-label">最高分</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-card">
+              <view class="stat-icon-wrapper coins">
+                <text class="stat-icon">🪙</text>
+              </view>
+              <text class="stat-value">{{coins}}</text>
+              <text class="stat-label">金币</text>
+            </view>
+            <view class="stat-divider"></view>
+            <view class="stat-card">
+              <view class="stat-icon-wrapper diamond">
+                <text class="stat-icon">💎</text>
+              </view>
+              <text class="stat-value">{{userInfo.diamonds || 0}}</text>
+              <text class="stat-label">钻石</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 主游戏入口 -->
+      <view class="game-entrance fade-in" style="animation-delay: 0.1s">
+        <button class="play-btn pulse" bindtap="startGame">
+          <view class="play-btn-bg"></view>
+          <view class="play-btn-content">
+            <text class="play-icon">🎮</text>
+            <text class="play-text">开始游戏</text>
+          </view>
+          <view class="play-btn-glow"></view>
+        </button>
+        <text class="play-hint">准备好接住所有金币了吗？</text>
+      </view>
+
+      <!-- 功能入口网格 -->
+      <view class="action-grid fade-in" style="animation-delay: 0.2s">
+        <view class="action-card" bindtap="goToFriends">
+          <view class="action-icon-wrapper friends">
+            <text class="action-icon">👥</text>
+          </view>
+          <text class="action-title">好友</text>
+          <text class="action-desc">邀请好友一起玩</text>
+        </view>
+        
+        <view class="action-card" bindtap="goToBattles">
+          <view class="action-icon-wrapper battle">
+            <text class="action-icon">⚔️</text>
+          </view>
+          <text class="action-title">对战</text>
+          <text class="action-desc">实时竞技比拼</text>
+        </view>
+        
+        <view class="action-card" bindtap="goToShop">
+          <view class="action-icon-wrapper shop">
+            <text class="action-icon">🛒</text>
+          </view>
+          <text class="action-title">商店</text>
+          <text class="action-desc">解锁更多皮肤</text>
+        </view>
+        
+        <view class="action-card {{hasCheckedInToday ? 'checked-in' : ''}}" bindtap="goToDaily">
+          <view class="action-icon-wrapper daily">
+            <text class="action-icon">{{hasCheckedInToday ? '✅' : '🎁'}}</text>
+          </view>
+          <text class="action-title">每日</text>
+          <text class="action-desc">{{hasCheckedInToday ? '今日已签到' : '领取每日奖励'}}</text>
+        </view>
+      </view>
+
+      <!-- 快捷入口 -->
+      <view class="quick-access fade-in" style="animation-delay: 0.3s">
+        <view class="quick-item" bindtap="goToLeaderboard">
+          <text class="quick-icon">🏅</text>
+          <text class="quick-text">排行榜</text>
+          <view class="quick-arrow">></view>
+        </view>
+        <view class="quick-item" bindtap="goToAchievements">
+          <text class="quick-icon">🏆</text>
+          <text class="quick-text">成就</text>
+          <view class="quick-badge" wx:if="{{unlockedAchievements > 0}}">{{unlockedAchievements}}</view>
+          <view class="quick-arrow">></view>
+        </view>
+      </view>
+
+      <!-- 每日提示 -->
+      <view class="daily-tip-card fade-in" style="animation-delay: 0.4s">
+        <view class="tip-icon-wrapper">
+          <text class="tip-icon">💡</text>
+        </view>
+        <view class="tip-content">
+          <text class="tip-title">游戏小技巧</text>
+          <text class="tip-text">连续接住金币可获得连击奖励，尝试使用磁铁道具吸引更多金币！</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+<!-- pages/settings/settings.wxml -->
+<view class="page-container theme-{{currentTheme}}">
+  <view class="settings-header fade-in">
+    <text class="title">游戏设置</text>
+    <text class="subtitle">个性化你的游戏体验</text>
+  </view>
+
+  <view class="settings-section fade-in" style="animation-delay: 0.1s">
+    <view class="section-header">
+      <text class="section-title">🎨 界面主题</text>
+    </view>
+    <view class="theme-grid">
+      <view 
+        wx:for="{{themes}}" 
+        wx:key="value" 
+        class="theme-item {{currentTheme === item.value ? 'active' : ''}}"
+        bindtap="selectTheme"
+        data-theme="{{item.value}}">
+        <view class="theme-preview {{item.value}}">
+          <view class="check-mark" wx:if="{{currentTheme === item.value}}">✓</view>
+        </view>
+        <text class="theme-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-section fade-in" style="animation-delay: 0.2s">
+    <view class="section-header">
+      <text class="section-title">👤 账号信息</text>
+    </view>
+    <view class="info-list">
+      <view class="info-item">
+        <text class="info-label">用户昵称</text>
+        <text class="info-value">{{userInfo.nickname}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">当前等级</text>
+        <view class="level-badge">Lv.{{userInfo.level}}</view>
+      </view>
+      <view class="info-item">
+        <text class="info-label">唯一编码</text>
+        <text class="info-value">#{{userInfo.userCode || '------'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">注册时间</text>
+        <text class="info-value">{{regDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-section fade-in" style="animation-delay: 0.3s">
+    <view class="section-header">
+      <text class="section-title">📱 其他设置</text>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">游戏音效</text>
+      <switch color="#667eea" checked />
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">震动反馈</text>
+      <switch color="#667eea" checked />
+    </view>
+  </view>
+
+  <view class="footer-actions fade-in" style="animation-delay: 0.4s">
+    <button class="logout-btn" bindtap="handleLogout">
+      <text class="btn-icon">🚪</text>
+      <text>退出当前账号</text>
+    </button>
+    <text class="version">Version 1.2.0</text>
+  </view>
+</view>

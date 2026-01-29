@@ -1,0 +1,57 @@
+<!-- pages/shop/shop.wxml -->
+<view class="page-container theme-{{currentTheme}}">
+  <view class="shop-header fade-in">
+    <view class="shop-title-row">
+      <text class="title">金币商店</text>
+      <view class="currency-panel">
+        <view class="currency-item">
+          <text class="icon">🪙</text>
+          <text class="value">{{coins}}</text>
+        </view>
+        <view class="currency-item">
+          <text class="icon">💎</text>
+          <text class="value">{{diamonds}}</text>
+        </view>
+      </view>
+    </view>
+    <text class="subtitle">解锁强力道具和酷炫皮肤</text>
+  </view>
+
+  <view class="shop-tabs fade-in">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="id" 
+      class="tab-item {{activeTab === item.id ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item.id}}">
+      {{item.name}}
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="shop-content fade-in" style="animation-delay: 0.1s">
+    <view class="item-grid">
+      <view wx:for="{{filteredItems}}" wx:key="id" class="shop-card">
+        <view class="item-visual {{item.type}}">
+          <text class="item-icon">{{item.icon}}</text>
+          <view class="item-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-desc">{{item.description}}</text>
+          <view class="buy-row">
+            <view class="price">
+              <text class="price-icon">{{item.currency === 'coins' ? '🪙' : '💎'}}</text>
+              <text class="price-value">{{item.price}}</text>
+            </view>
+            <button 
+              class="buy-btn {{coins < item.price && item.currency === 'coins' ? 'disabled' : ''}}" 
+              bindtap="buyItem" 
+              data-item="{{item}}">
+              {{item.owned ? '已拥有' : '购买'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
