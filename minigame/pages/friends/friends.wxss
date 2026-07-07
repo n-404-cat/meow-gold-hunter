@@ -1,154 +1,274 @@
 /* pages/friends/friends.wxss */
 .page-container {
-  padding: 40rpx 30rpx;
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(251, 146, 60, 0.14), transparent 22%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4ff 46%, #f8fafc 100%);
+  color: #132238;
 }
 
-.friends-header {
-  margin-bottom: 40rpx;
+.page-shell {
+  min-height: 100vh;
+  padding: 28rpx 24rpx 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.45s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22rpx);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-card,
+.entry-card,
+.friend-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1rpx solid rgba(148, 163, 184, 0.16);
+  border-radius: 28rpx;
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.08);
+}
+
+.hero-card {
+  padding: 30rpx 28rpx;
+  margin-bottom: 18rpx;
+}
+
+.hero-eyebrow {
+  display: block;
+  margin-bottom: 10rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  color: #f59e0b;
 }
 
 .title {
-  font-size: 48rpx;
-  font-weight: 900;
   display: block;
+  font-size: 42rpx;
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .subtitle {
-  font-size: 26rpx;
-  opacity: 0.7;
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #64748b;
 }
 
-.add-section {
+.entry-card {
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.section-head {
+  margin-bottom: 18rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.section-tip {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #475569;
+}
+
+.input-row {
   display: flex;
-  padding: 10rpx;
-  margin-bottom: 40rpx;
-  border-radius: 60rpx;
+  align-items: center;
+  gap: 16rpx;
 }
 
 .friend-input {
   flex: 1;
-  height: 80rpx;
-  padding: 0 30rpx;
+  height: 84rpx;
+  padding: 0 24rpx;
+  border-radius: 22rpx;
+  background: #f8fafc;
+  border: 1rpx solid rgba(148, 163, 184, 0.2);
+  box-sizing: border-box;
   font-size: 28rpx;
+  color: #0f172a;
+}
+
+.input-placeholder {
+  color: #94a3b8;
 }
 
 .add-btn {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #fff;
-  border-radius: 40rpx;
-  width: 150rpx;
-  height: 70rpx;
+  width: 156rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  border: none;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #f59e0b, #fb7185);
+  color: #0f172a;
   font-size: 28rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 5rpx;
+  font-weight: 700;
+  box-shadow: 0 10rpx 24rpx rgba(249, 115, 22, 0.2);
+}
+
+.helper-copy {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #64748b;
 }
 
 .friends-list {
   flex: 1;
-  overflow: hidden;
+  min-height: 0;
 }
 
 .friend-card {
   display: flex;
   align-items: center;
-  padding: 25rpx;
-  margin-bottom: 25rpx;
-  border-radius: 30rpx;
-  transition: all 0.3s ease;
-}
-
-.friend-card:active {
-  transform: scale(0.98);
-  background: rgba(255, 255, 255, 0.15);
+  padding: 20rpx;
+  margin-bottom: 16rpx;
 }
 
 .avatar-box {
   position: relative;
-  margin-right: 25rpx;
+  margin-right: 18rpx;
 }
 
 .avatar {
-  width: 100rpx;
-  height: 100rpx;
-  border-radius: 50%;
-  border: 4rpx solid rgba(255, 255, 255, 0.2);
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 28rpx;
+  background: #dbeafe;
 }
 
 .online-indicator {
   position: absolute;
-  bottom: 5rpx;
-  right: 5rpx;
-  width: 20rpx;
-  height: 20rpx;
-  background: #07c160;
-  border-radius: 50%;
-  border: 4rpx solid rgba(0, 0, 0, 0.2);
+  right: 2rpx;
+  bottom: 2rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 999rpx;
+  background: #22c55e;
+  border: 4rpx solid #ffffff;
 }
 
 .info {
   flex: 1;
+  min-width: 0;
+}
+
+.info-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
 }
 
 .nickname {
-  font-size: 32rpx;
-  font-weight: bold;
+  max-width: 220rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-chip {
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(59, 130, 246, 0.12);
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.friend-id {
   display: block;
-  margin-bottom: 8rpx;
+  font-size: 22rpx;
+  color: #64748b;
+  margin-bottom: 12rpx;
 }
 
 .score-row {
   display: flex;
   align-items: center;
+  gap: 10rpx;
 }
 
 .score-label {
   font-size: 22rpx;
-  opacity: 0.6;
-  margin-right: 8rpx;
+  color: #94a3b8;
 }
 
 .score-value {
-  font-size: 24rpx;
-  color: #FFD700;
-  font-weight: bold;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #ea580c;
+}
+
+.actions {
+  margin-left: 16rpx;
 }
 
 .battle-btn {
-  background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-  color: #fff;
+  width: 140rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border: none;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #f97316, #fb7185);
+  color: #ffffff;
   font-size: 24rpx;
-  padding: 12rpx 30rpx;
-  border-radius: 30rpx;
-  line-height: 1;
+  font-weight: 700;
 }
 
 .empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-top: 100rpx;
+  margin-top: 24rpx;
+  padding: 50rpx 30rpx;
+  text-align: center;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1rpx dashed rgba(148, 163, 184, 0.38);
 }
 
 .empty-icon {
-  font-size: 100rpx;
-  margin-bottom: 30rpx;
-  opacity: 0.3;
+  display: block;
+  font-size: 84rpx;
+  margin-bottom: 18rpx;
 }
 
 .empty-text {
-  font-size: 32rpx;
-  font-weight: bold;
-  opacity: 0.5;
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1e293b;
 }
 
 .empty-tip {
-  font-size: 24rpx;
-  opacity: 0.3;
-  margin-top: 10rpx;
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #64748b;
 }

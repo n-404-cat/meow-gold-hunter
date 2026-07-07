@@ -1,49 +1,75 @@
 <!-- pages/battles/battles.wxml -->
 <view class="page-container theme-{{currentTheme}}">
-  <view class="battles-header fade-in">
-    <text class="title">对战记录</text>
-    <text class="subtitle">查看你的英勇战绩</text>
-  </view>
+  <view class="page-shell">
+    <view class="hero-card fade-in">
+      <text class="hero-eyebrow">竞技记录</text>
+      <text class="title">对战记录</text>
+      <text class="subtitle">只支持挑战已添加的好友，开局前先确认对方已经在你的好友列表中。</text>
+    </view>
 
-  <view class="create-section card-glass fade-in" style="animation-delay: 0.1s">
-    <input 
-      class="battle-input" 
-      placeholder="输入对手的数字ID" 
-      placeholder-style="color: rgba(255,255,255,0.4)"
-      value="{{opponentId}}" 
-      bindinput="inputOpponentId" 
-    />
-    <button class="create-btn btn-gold" bindtap="createBattle">发起挑战</button>
-  </view>
+    <view class="entry-card fade-in" style="animation-delay: 0.05s">
+      <view class="section-head">
+        <text class="section-title">发起挑战</text>
+        <text class="section-tip">仅支持挑战已添加的好友</text>
+      </view>
 
-  <scroll-view scroll-y class="battles-list fade-in" style="animation-delay: 0.2s">
-    <view wx:for="{{battles}}" wx:key="id" class="battle-card card-glass {{item.winner_id === myId ? 'win' : (item.winner_id ? 'lose' : 'pending')}}">
-      <view class="battle-info">
-        <view class="players">
-          <view class="player-box">
-            <text class="p-name">{{item.challenger_nickname}}</text>
-            <text class="p-score">{{item.challenger_score || 0}}</text>
-          </view>
-          <text class="vs">VS</text>
-          <view class="player-box">
-            <text class="p-name">{{item.opponent_nickname}}</text>
-            <text class="p-score">{{item.opponent_score || 0}}</text>
-          </view>
-        </view>
-        <view class="battle-status">
+      <view class="input-row">
+        <input
+          class="battle-input"
+          placeholder="输入对手好友码或数字ID"
+          placeholder-class="input-placeholder"
+          value="{{opponentId}}"
+          bindinput="inputOpponentId"
+        />
+        <button class="create-btn" bindtap="createBattle">发起挑战</button>
+      </view>
+
+      <text class="helper-copy">发起后会生成一条新的对战记录，胜负结果会在列表中同步显示。</text>
+    </view>
+
+    <scroll-view scroll-y class="battles-list fade-in" style="animation-delay: 0.1s">
+      <view
+        wx:for="{{battles}}"
+        wx:key="id"
+        class="battle-card battle-{{item.winner_id === myId ? 'win' : (item.winner_id ? 'lose' : 'pending')}}"
+      >
+        <view class="battle-top">
+          <text class="battle-code">对局 #{{item.id}}</text>
           <text wx:if="{{item.status === 'pending'}}" class="status-tag pending">进行中</text>
           <text wx:else class="status-tag {{item.winner_id === myId ? 'win' : 'lose'}}">
             {{item.winner_id === myId ? '胜利' : '战败'}}
           </text>
+        </view>
+
+        <view class="players">
+          <view class="player-box">
+            <text class="player-role">发起者</text>
+            <text class="p-name">{{item.challenger_nickname}}</text>
+            <text class="p-score">{{item.challenger_score || 0}}</text>
+          </view>
+
+          <view class="vs-badge">
+            <text class="vs-text">VS</text>
+          </view>
+
+          <view class="player-box">
+            <text class="player-role">对手</text>
+            <text class="p-name">{{item.opponent_nickname}}</text>
+            <text class="p-score">{{item.opponent_score || 0}}</text>
+          </view>
+        </view>
+
+        <view class="battle-footer">
+          <text class="battle-note">胜负会根据双方最高分自动结算</text>
           <text class="battle-time">{{item.created_at}}</text>
         </view>
       </view>
-    </view>
-    
-    <view wx:if="{{battles.length === 0}}" class="empty-state">
-      <text class="empty-icon">⚔️</text>
-      <text class="empty-text">还没有参加过对战</text>
-      <text class="empty-tip">在好友列表中点击“挑战”开始第一场对决吧！</text>
-    </view>
-  </scroll-view>
+
+      <view wx:if="{{battles.length === 0}}" class="empty-state">
+        <text class="empty-icon">⚔️</text>
+        <text class="empty-text">还没有参加过对战</text>
+        <text class="empty-tip">在好友列表中点击“挑战”开始第一场对决吧！</text>
+      </view>
+    </scroll-view>
+  </view>
 </view>

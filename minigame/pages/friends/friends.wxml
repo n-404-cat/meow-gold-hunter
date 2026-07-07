@@ -1,45 +1,63 @@
 <!-- pages/friends/friends.wxml -->
 <view class="page-container theme-{{currentTheme}}">
-  <view class="friends-header fade-in">
-    <text class="title">好友对决</text>
-    <text class="subtitle">与你的战友一决高下</text>
-  </view>
+  <view class="page-shell">
+    <view class="hero-card fade-in">
+      <text class="hero-eyebrow">好友协作</text>
+      <text class="title">好友对决</text>
+      <text class="subtitle">先添加好友，再发起挑战，和熟悉的对手稳定开局。</text>
+    </view>
 
-  <view class="add-section card-glass fade-in" style="animation-delay: 0.1s">
-    <input 
-      class="friend-input" 
-      placeholder="输入朋友的数字ID" 
-      placeholder-style="color: rgba(255,255,255,0.4)"
-      value="{{searchKeyword}}" 
-      bindinput="inputFriendId" 
-    />
-    <button class="add-btn btn-glow" bindtap="addFriend">添加</button>
-  </view>
-
-  <scroll-view scroll-y class="friends-list fade-in" style="animation-delay: 0.2s">
-    <view wx:for="{{friends}}" wx:key="id" class="friend-card card-glass">
-      <view class="avatar-box">
-        <image class="avatar" src="{{item.avatar_url || '/assets/default-avatar.png'}}" mode="aspectFill" />
-        <view class="online-indicator" />
+    <view class="entry-card fade-in" style="animation-delay: 0.05s">
+      <view class="section-head">
+        <text class="section-title">添加好友</text>
+        <text class="section-tip">我的好友码：{{myUserCode || '未登录'}}</text>
       </view>
-      <view class="info">
-        <text class="nickname">{{item.nickname}}</text>
-        <view class="score-row">
-          <text class="score-label">最高分:</text>
-          <text class="score-value">{{item.score}}</text>
+
+      <view class="input-row">
+        <input
+          class="friend-input"
+          placeholder="输入好友码或数字ID"
+          placeholder-class="input-placeholder"
+          value="{{searchKeyword}}"
+          bindinput="inputFriendId"
+        />
+        <button class="add-btn" bindtap="addFriend">添加</button>
+      </view>
+
+      <text class="helper-copy">输入对方的好友码后即可发起添加，添加成功后会出现在下方列表。</text>
+    </view>
+
+    <scroll-view scroll-y class="friends-list fade-in" style="animation-delay: 0.1s">
+      <view wx:for="{{friends}}" wx:key="id" class="friend-card">
+        <view class="avatar-box">
+          <image class="avatar" src="{{item.avatarUrl || item.avatar_url || '/assets/default-avatar.png'}}" mode="aspectFill" />
+          <view class="online-indicator"></view>
+        </view>
+
+        <view class="info">
+          <view class="info-top">
+            <text class="nickname">{{item.nickname}}</text>
+            <text class="friend-chip">好友</text>
+          </view>
+          <text class="friend-id">好友码：{{item.userCode || item.id}}</text>
+          <view class="score-row">
+            <text class="score-label">最高分</text>
+            <text class="score-value">{{item.score}}</text>
+          </view>
+        </view>
+
+        <view class="actions">
+          <button class="battle-btn" bindtap="challengeFriend" data-friend="{{item}}">
+            挑战
+          </button>
         </view>
       </view>
-      <view class="actions">
-        <button class="battle-btn" bindtap="challengeFriend" data-friend="{{item}}">
-          挑战
-        </button>
+
+      <view wx:if="{{friends.length === 0}}" class="empty-state">
+        <text class="empty-icon">👥</text>
+        <text class="empty-text">还没有好友</text>
+        <text class="empty-tip">把你的好友码发给朋友，互相添加后就能直接发起挑战。</text>
       </view>
-    </view>
-    
-    <view wx:if="{{friends.length === 0}}" class="empty-state">
-      <text class="empty-icon">👥</text>
-      <text class="empty-text">还没有好友</text>
-      <text class="empty-tip">快让朋友告诉你他们的ID吧！</text>
-    </view>
-  </scroll-view>
+    </scroll-view>
+  </view>
 </view>

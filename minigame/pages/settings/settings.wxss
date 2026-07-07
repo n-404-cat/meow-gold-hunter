@@ -1,46 +1,90 @@
 /* pages/settings/settings.wxss */
 .page-container {
-  padding: 40rpx 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 32rpx 24rpx 44rpx;
+  background:
+    radial-gradient(circle at top left, rgba(250, 204, 21, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 24%),
+    linear-gradient(180deg, #fffdf5 0%, #f8fbff 48%, #eef6ff 100%);
+}
+
+.settings-shell {
+  position: relative;
+}
+
+.settings-shell::before {
+  content: '';
+  position: absolute;
+  top: 22rpx;
+  right: 24rpx;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 999rpx;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.12), transparent 70%);
+  pointer-events: none;
 }
 
 .settings-header {
-  margin-bottom: 50rpx;
+  margin-bottom: 28rpx;
   text-align: center;
+}
+
+.settings-hero {
+  padding: 34rpx 28rpx 30rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 237, 0.98));
+  box-shadow: 0 16rpx 42rpx rgba(15, 23, 42, 0.08);
+  border: 1rpx solid rgba(251, 191, 36, 0.24);
 }
 
 .title {
   font-size: 48rpx;
   font-weight: 900;
-  color: #fff;
+  color: #0f172a;
   display: block;
   margin-bottom: 10rpx;
-  text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
 }
 
 .subtitle {
   font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.7);
+  color: #64748b;
 }
 
 .settings-section {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20rpx);
-  border: 1rpx solid rgba(255, 255, 255, 0.2);
   border-radius: 30rpx;
   padding: 30rpx;
-  margin-bottom: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.arena-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.07);
+}
+
+.arena-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 10rpx;
+  border-radius: 30rpx 30rpx 0 0;
+  background: linear-gradient(90deg, #f59e0b, #f97316, #3b82f6);
 }
 
 .section-header {
   margin-bottom: 25rpx;
-  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #e2e8f0;
+  padding-bottom: 16rpx;
 }
 
 .section-title {
   font-size: 32rpx;
   font-weight: bold;
-  color: #fff;
+  color: #0f172a;
 }
 
 /* 主题网格 */
@@ -55,13 +99,16 @@
   flex-direction: column;
   align-items: center;
   transition: all 0.3s ease;
-  padding: 15rpx 0;
-  border-radius: 20rpx;
+  padding: 18rpx 0 12rpx;
+  border-radius: 24rpx;
+  background: #f8fafc;
+  border: 1rpx solid transparent;
 }
 
 .theme-item.active {
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.2);
+  background: #fff7ed;
+  border-color: rgba(249, 115, 22, 0.24);
+  box-shadow: 0 10rpx 24rpx rgba(249, 115, 22, 0.12);
 }
 
 .theme-preview {
@@ -75,8 +122,8 @@
 }
 
 .theme-item.active .theme-preview {
-  border-color: #fff;
-  transform: scale(1.1);
+  border-color: #ffffff;
+  transform: scale(1.06);
 }
 
 .theme-preview.blue { background: linear-gradient(135deg, #667eea, #764ba2); }
@@ -99,7 +146,7 @@
 
 .theme-label {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.8);
+  color: #475569;
 }
 
 /* 信息列表 */
@@ -113,17 +160,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10rpx 0;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.info-item:last-child,
+.setting-item:last-child {
+  border-bottom: none;
 }
 
 .info-label, .setting-label {
   font-size: 28rpx;
-  color: rgba(255, 255, 255, 0.7);
+  color: #64748b;
 }
 
 .info-value {
   font-size: 28rpx;
-  color: #fff;
+  color: #0f172a;
   font-weight: bold;
 }
 
@@ -138,27 +191,33 @@
 
 /* 退出登录 */
 .footer-actions {
-  margin-top: 60rpx;
+  margin-top: 30rpx;
   text-align: center;
 }
 
+.arena-footer {
+  padding: 0 10rpx;
+}
+
 .logout-btn {
-  background: rgba(255, 107, 107, 0.2);
-  color: #FF6B6B;
-  border: 2rpx solid rgba(255, 107, 107, 0.3);
-  border-radius: 50rpx;
-  padding: 25rpx 0;
-  width: 100%;
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  color: #dc2626;
+  border: 2rpx solid rgba(239, 68, 68, 0.18);
+  border-radius: 28rpx;
+  padding: 22rpx 0;
+  width: 72%;
+  max-width: 420rpx;
   font-size: 32rpx;
   font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30rpx;
+  margin: 0 auto 24rpx;
+  box-shadow: 0 12rpx 24rpx rgba(248, 113, 113, 0.12);
 }
 
 .logout-btn:active {
-  background: rgba(255, 107, 107, 0.3);
+  background: linear-gradient(135deg, #ffe4e6, #fecdd3);
 }
 
 .btn-icon {
@@ -167,5 +226,5 @@
 
 .version {
   font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.4);
+  color: #94a3b8;
 }
